@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f9f6"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://iehvryjmxhlmhsouhfiw.supabase.co; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><title>菜篮记 · 我的食材库</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ctext y='38' font-size='39'%3E🥬%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css"></head><body>
+<header><div class="wrap top"><div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#218353" d="M21 19Q6 19 6 4Q23 3 21 19M24 18Q23 2 42 2Q41 19 24 18"/><path fill="#16704c" d="M3 22Q3 20 6 20H42Q46 20 45 24L41 38Q40 44 34 44H13Q7 44 6 38Z"/><path d="M17 30q7 12 14 0" stroke="white" fill="none" stroke-width="3.7" stroke-linecap="round"/></svg>菜篮记</div>
+<nav><button id="stock" class="on" data-i="box">食材库存</button><button id="history" data-i="history">用完记录</button></nav>
+<div class="actions"><button id="account" class="cloud" aria-label="云端账号"><span id="sync">登录同步</span></button><button id="data" data-i="database" class="plain">数据管理</button><button class="primary" id="add" data-i="plus">添加食材</button></div></div></header>
+<main class="wrap"><div id="notice" hidden role="alert"></div>
+<section class="hero"><div class="intro"><div id="date"></div><h1>我的食材库</h1><div id="stats"></div></div><svg class="scene" viewBox="0 0 490 230" aria-hidden="true">
+<defs><linearGradient id="bag" x2=".25" y2="1"><stop stop-color="#ffe7a8"/><stop offset="1" stop-color="#f7c071"/></linearGradient><linearGradient id="leaf" x2=".7" y2=".8"><stop stop-color="#a4d94f"/><stop offset="1" stop-color="#459f55"/></linearGradient>
+<pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#905514" opacity=".18"/></pattern></defs>
+<circle cx="261" cy="172" r="165" fill="#d2ebce"/><circle cx="380" cy="66" r="37" fill="#ffdf79"/>
+<path d="M24 178Q40 150 97 184Q128 192 175 161Q279 90 421 180Q489 197 446 214H62Z" fill="#c6e5bc"/>
+<ellipse cx="255" cy="205" rx="221" ry="13" fill="#a2d4a6"/>
+<g fill="none" stroke-linecap="round"><path d="M57 87v20m-10-10h20M407 124v17m-8-8h16M146 30v10m-5-5h10" stroke="#f4b23a" stroke-width="4"/><path d="M86 138q-25-16-1-6t-7-22M345 46l5-17m8 23 13-11" stroke="#439561" stroke-width="4"/></g>
+<g transform="rotate(-31 166 125)"><rect x="133" y="5" width="62" height="158" rx="31" fill="#d7893e"/><rect x="132" y="3" width="55" height="150" rx="27" fill="#ffbb55"/><path d="M139 39q9-24 39-21-17 7-39 21M139 72q9-24 39-21-14 7-39 21M138 104q10-24 39-21-12 6-39 21" fill="#fff0bc"/></g>
+<path d="M222 131Q141 98 173 69Q167 41 195 49Q197 25 219 44Q241 36 240 68Z" fill="#257a49"/>
+<g transform="rotate(22 305 108)"><path stroke="#207547" stroke-linecap="round" stroke-width="12" d="M298 78L284 17M301 76L305 6M309 71L328 25"/><path d="M275 66q-7-20 27-20t28 22l-29 92Z" fill="#fa7628"/><path d="M275 70q-7-24 25-24l-3 91" fill="#ff9935"/><path d="M277 69h18m-14 12h10m16-9h18" stroke="#de5e23" stroke-width="4"/></g>
+<path d="M210 120Q195 90 225 66Q211 31 236 26Q238 9 257 21Q290 9 284 41Q304 59 264 79L262 115" fill="url(#leaf)"/>
+<path d="M256 34Q250 54 234 112M229 46L248 64L272 46" stroke="#dbed89" stroke-linecap="round" fill="none" stroke-width="5"/>
+<path d="M285 143Q294 74 328 81Q323 53 351 65Q366 43 379 69Q407 68 394 94Q406 122 351 126L309 156" fill="#368d49"/>
+<path d="M302 132Q314 90 343 95Q345 71 361 84Q386 74 377 98Q395 117 345 127Z" fill="#8aca51"/>
+<path d="M366 93Q341 115 305 128" fill="none" stroke="#d6eb8b" stroke-width="6" stroke-linecap="round"/>
+<path d="M117 103L334 103L365 120L348 201Q346 211 334 211H160Z" fill="#c98545"/>
+<path d="M117 103H334L319 204Q318 211 306 211H147Q133 211 132 198Z" fill="url(#bag)"/>
+<path d="M117 103H334L319 204Q318 211 306 211H147Q133 211 132 198Z" fill="url(#grain)"/>
+<path d="M120 118H332" stroke="#edab5a" stroke-width="8"/><rect x="111" y="98" width="228" height="20" rx="6" fill="#ffde93"/>
+<g stroke="#24583d" stroke-width="6" stroke-linecap="round" fill="none"><path d="M194 149v7m65-7v7M211 164q16 21 31 0"/></g><g fill="#f4865d"><ellipse cx="179" cy="164" rx="11" ry="5"/><ellipse cx="274" cy="164" rx="11" ry="5"/></g>
+<g transform="translate(54 139)"><ellipse cx="49" cy="68" rx="51" ry="8" fill="#81bb86"/><path d="M45 13C-1-4-13 65 42 70C111 77 98 0 45 13" fill="#dc4937"/><ellipse cx="40" cy="38" rx="37" ry="30" fill="#ff6550"/><path d="M18 19L35 9L19 1L40 6L48-9L49 6L70 3L54 14L62 24L43 16L31 27L33 16Z" fill="#216f40"/><path d="M12 37q0-6 7-11" stroke="#ffb190" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(354 148) rotate(13)"><ellipse cx="44" cy="49" rx="60" ry="10" fill="#84b981" transform="rotate(-12 44 49)"/><path d="M1 34C-2 1 47-17 80 6C102 29 64 55 29 53Q0 52 1 34" fill="#efcea0"/><path d="M6 27C7 3 61-13 80 6C86 22 61 40 25 42Q6 42 6 27" fill="#fff6da"/><ellipse cx="43" cy="19" rx="19" ry="14" fill="#ffb42a" transform="rotate(-15 43 19)"/><path d="M30 19l6-6" stroke="#ffe8a1" stroke-linecap="round" stroke-width="4"/></g>
+<path d="M454 176q-7-22 19-29-3 25-19 29M43 173q-17 3-24-19 24 1 24 19M418 85q0-25 23-24-4 20-23 24" fill="#73af55"/></svg></section>
+<div class="tools"><div id="places"></div><div class="searchbar"><label class="search"><span data-i="search"></span><input id="query" type="search" aria-label="搜索食材" placeholder="搜索食材" maxlength="50"></label><label class="sort"><span data-i="sort"></span><select id="order" aria-label="排序方式"></select></label></div></div>
+<div id="sub"></div><section id="list" aria-label="食材列表"></section>
+<section id="quick"></section>
+<footer><span data-i="shield"><span id="where">仅保存在此浏览器</span></span><span>·</span><button id="backup">备份数据</button></footer></main>
+<dialog id="panel" aria-labelledby="modalTitle"></dialog><div id="toast" role="status"></div><input hidden type="file" id="upload" accept=".json,application/json">
+<script type="module" src="./app.js"></script></body></html>
