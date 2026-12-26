@@ -14,7 +14,7 @@ const foods=[
 const art=(i)=>'<svg class="food" viewBox="0 0 80 80" stroke-linecap="round" aria-hidden="true">'+(foods[i]?.[4]||'<path fill="#65ae55" d="M37 40Q-1 36 8 9Q43 9 37 40M41 37Q41 3 76 5Q75 38 41 37"/><path d="M39 69V37" stroke="#388047" stroke-width="6"/><path fill="#e7ab4b" d="M7 42H73Q68 72 40 72T7 42"/>')+'</svg>'
 'use strict';
 const $=s=>document.querySelector(s), panel=$('#panel'),input=$('#query'),order=$('#order'),key='cailanji.github.local.v1'
-const paths={box:'M3 7h18v14H3zM2 3h20v4H2zm7 9h6',history:'M3 4v6h6M3 10a9 9 0 1 1 2 8m7-11v6l3 2',database:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',plus:'M5 12h14M12 5v14',search:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0m-2 6 6 6',sort:'M3 6h18M3 12h13M3 18h8',shield:'M12 2l9 4v6q-1 7-9 10Q4 19 3 12V6zM8 12l3 3 5-6',date:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',cold:'M5 3h14v18H5zM5 11h14M8 7v1m0 6v2',frozen:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4m10 0-1 4 4 1M4 13l4 1-1 4m10 0-1-4 4-1',sun:'M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',bolt:'M13 2L4 14h7l-1 8 10-13h-8z',x:'M5 5l14 14M5 19 19 5',edit:'M4 16L16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',copy:'M8 8h13v13H8zM4 16H3V3h13v1'}
+const paths={book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',box:'M3 7h18v14H3zM2 3h20v4H2zm7 9h6',history:'M3 4v6h6M3 10a9 9 0 1 1 2 8m7-11v6l3 2',database:'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0',plus:'M5 12h14M12 5v14',search:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0m-2 6 6 6',sort:'M3 6h18M3 12h13M3 18h8',shield:'M12 2l9 4v6q-1 7-9 10Q4 19 3 12V6zM8 12l3 3 5-6',date:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',cold:'M5 3h14v18H5zM5 11h14M8 7v1m0 6v2',frozen:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4m10 0-1 4 4 1M4 13l4 1-1 4m10 0-1-4 4-1',sun:'M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',bolt:'M13 2L4 14h7l-1 8 10-13h-8z',x:'M5 5l14 14M5 19 19 5',edit:'M4 16L16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',copy:'M8 8h13v13H8zM4 16H3V3h13v1'}
 const icon=n=>'<svg class="i" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.i)))
 $('#data').setAttribute('aria-label','数据管理')
@@ -30,22 +30,22 @@ return Array.isArray(a)&&a.length<=10000&&a.every(x=>x&&typeof x.id==='string'&&
 let list=[],raw=null,mode=false,place=0,filter=0,now=day(),timer,unavailable=false
 function warning(t){$('#notice').hidden=!t;$('#notice').textContent=t}
 function load(){
-try{let str=localStorage.getItem(key),a=JSON.parse(str??'[]');if(!valid(a))throw Error();list=a;raw=str;warning('');unavailable=false}
+try{let str=localStorage.getItem(key),a=unpack(str);list=a.items;menus=a.menus;raw=str;warning('');unavailable=false}
 catch{unavailable=true;warning('无法读取本地库存。请允许浏览器存储，或使用正常浏览窗口。原数据不会被覆盖。')}}
 function fail(msg){if(panel.open)panel.querySelector('.bad').textContent=msg;else toast(msg)}
 function toast(msg,fn){
 clearTimeout(timer);let el=$('#toast');el.textContent=msg
 if(fn){let b=document.createElement('button');b.textContent='撤销';b.onclick=()=>{el.textContent='';fn()};el.append(b)}
 timer=setTimeout(()=>el.textContent='',fn?7000:3200)}
-async function commit(a,msg,undo=false,reset=false){
+async function commit(a,msg,undo=false,reset=false,nextMenus=menus){
 if(saving)return;
-if(unavailable||!valid(a))return fail('无法保存，请检查数据和浏览器存储权限。')
-let old=list
-if(account){if(!(await saveCloud(a)))return;list=a}
+if(unavailable||!valid(a)||!validMenus(nextMenus))return fail('无法保存，请检查数据和浏览器存储权限。')
+let old=list,oldMenus=menus
+if(account){if(!(await saveCloud(a,nextMenus)))return;list=a}
 else try{if(localStorage.getItem(key)!==raw){load();panel.close();render();return toast('其他窗口修改了库存，请核对后重试')}
-let str=JSON.stringify(a);localStorage.setItem(key,str);raw=str;list=a}
+let str=JSON.stringify({items:a,menus:nextMenus});localStorage.setItem(key,str);raw=str;list=a}
 catch{return fail('保存失败，请检查浏览器空间或存储权限。')}
-panel.close();if(reset){mode=false;filter=0;place=0;input.value=''}render();toast(msg,undo?()=>{if(list===a)commit(old,'已撤销');else toast('库存有更新，已取消撤销')}:null)}
+menus=nextMenus;panel.close();if(reset){mode=false;filter=0;place=0;input.value=''}render();toast(msg,undo?()=>{if(list===a&&menus===nextMenus)commit(old,'已撤销',false,false,oldMenus);else toast('数据有更新，已取消撤销')}:null);return true}
 const opts=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')
 const when=x=>x.end?diff(x.end,now):Infinity
 const age=x=>diff(x.done||now,x.date)
@@ -56,6 +56,7 @@ function card(x){
 let i=foods.findIndex(f=>x.name.includes(f[0])),n=when(x)
 return '<article class="card" data-id="'+x.id+'"><div class="row">'+bubble(i)+'<div><h3>'+esc(x.name)+'</h3><span class="amount">'+(mode?'最后用完 ':'剩余 ')+x.qty+' '+x.unit+'</span></div>'+(mode?'':'<button class="edit push" aria-label="编辑'+esc(x.name)+'" data-action="edit">'+icon('edit')+'</button>')+'</div><div class="meta">'+places[x.place]+'　·　'+x.date+' 入库</div><div class="row"><b>'+label(x)+'</b><span class="badge push '+(mode?'':n<0?'late':n<=3?'warn':'')+'">'+badge(x)+'</span></div><div class="row">'+(mode?'<button data-action="remove">删除记录</button><button class="push use" data-action="restore">恢复库存</button>':'<button data-action="finish">用完了</button><button class="push use" data-action="use">用掉一些</button>')+'</div></article>'}
 function render(){
+if(menuMode)return drawShelf()
 now=day();let d=new Date(),active=list.filter(x=>!x.done),soon=x=>when(x)>=0&&when(x)<=3
 $('#date').innerHTML=icon('date')+ (d.getMonth()+1)+'月'+d.getDate()+'日　星期'+'日一二三四五六'[d.getDay()]
 $('h1').textContent=mode?'用完记录':'我的食材库'
@@ -72,7 +73,7 @@ $('#sub').innerHTML=(a.length||filtered)?'<div class="head"><h2>'+(filter?stats[
 $('#list').innerHTML=a.length?a.map(card).join(''):mode||filtered?'<div class="empty">'+(filtered?'没有符合条件的食材': '还没有用完的食材。标记「用完了」后会显示在这里。')+'</div>':''
 $('#quick').innerHTML=mode||input.value.trim()||filter?'':'<div class="head"><h2>'+icon('bolt')+'快速添加</h2><small>'+(active.length?'同名食材分批记录':'点选食材，记下第一笔库存')+'</small></div><div class="grid">'+foods.map(([name],i)=>'<button class="tile" data-food="'+i+'">'+bubble(i)+name+icon('plus')+'</button>').join('')+'<button class="tile last" data-food="-1"><span class="bubble">'+icon('plus')+'</span>其他食材</button></div>'}
 function modal(title,body,save){
-panel.innerHTML='<div class="head"><h2 id="modalTitle">'+title+'</h2><button class="close" aria-label="关闭" data-action="cancel">'+icon('x')+'</button></div><form>'+body+'<p class="bad" role="alert"></p></form>'
+panel.scrollTop=0;panel.innerHTML='<div class="head"><h2 id="modalTitle">'+title+'</h2><button class="close" aria-label="关闭" data-action="cancel">'+icon('x')+'</button></div><form>'+body+'<p class="bad" role="alert"></p></form>'
 panel.querySelector('form').onsubmit=e=>{e.preventDefault();save?.(Object.fromEntries(new FormData(e.target)))}
 if(!panel.open)panel.showModal()}
 const act=(a,t,c='ghost')=>'<button type="button" class="'+c+'" data-action="'+a+'">'+t+'</button>'
@@ -95,25 +96,22 @@ if(!qty)return finish(x)
 commit(list.map(t=>t===x?{...x,qty}:t),x.name+' 还剩 '+qty+' '+x.unit,true)})
 panel.querySelector('[name=qty]').oninput=function(){ $('#left').textContent=this.value&&this.validity.valid?'扣减后剩余 '+Math.round((x.qty-this.value)*1000)/1000+' '+x.unit:''}}
 
-function manage(){modal('数据管理','<p>'+(account?'当前使用云端库存。可从旧版导入 JSON 备份，或合并此设备上的本机库存。':'当前使用本机库存。登录后可选择合并到云端，或从旧版导入 JSON 备份。')+'</p>'+(account?act('mergeLocal','合并本机库存'):act('account','登录同步'))+act('export','导出备份（JSON）','primary')+act('import','导入备份')+act('copy','复制食材清单')+'<p>复制后可发给做饭教练，请它用现有食材安排一人餐。</p>')}
-function copyList(){
-let lines=list.filter(x=>!x.done).sort((x,y)=>age(y)-age(x)).map(x=>esc(x.name)+' '+x.qty+x.unit+'，'+places[x.place]+'，'+label(x)+(x.end?'，'+badge(x):''))
-if(!lines.length){return fail('还没有食材，先添加一笔库存吧。')}
-modal('复制食材清单','<p>复制到对话里，让做饭教练帮你安排一顿饭。</p><textarea readonly aria-label="食材清单">请用以下食材安排一人份快手餐，优先考虑适合先用的食材。提醒日期由我设置，不能据此判断是否可食用。\n'+lines.join('\n')+'</textarea>'+submit('复制到剪贴板'),async()=>{
-let box=panel.querySelector('textarea');box.select()
-try{await navigator.clipboard.writeText(box.value)}catch{if(!document.execCommand('copy'))return fail('请手动复制选中的内容。')}
-panel.close();toast('清单已复制')})}
+function manage(){modal('数据管理','<p>'+(account?'当前使用云端库存。可从旧版导入 JSON 备份，或合并此设备上的本机库存。':'当前使用本机库存。登录后可选择合并到云端，或从旧版导入 JSON 备份。')+'</p>'+(account?act('mergeLocal','合并本机库存'):act('account','登录同步'))+act('export','导出备份（JSON）','primary')+act('import','导入备份')+act('copy','复制食材清单')+'<p>备份包含食材、用完记录和已收藏的菜单。</p>')}
+
 function backup(){
-if(unavailable)return fail('库存读取失败，无法创建有效备份。')
-let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({app:'cailanji',version:1,items:list},null,2)],{type:'application/json'}));link.download='菜篮记-'+day()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+if(unavailable||(account&&!ready))return fail('库存读取失败，无法创建有效备份。')
+let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({app:'cailanji',version:2,items:list,menus},null,2)],{type:'application/json'}));link.download='菜篮记-'+day()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 $('#upload').onchange=async function(){
 let file=this.files[0];if(!file)return;this.value=''
 try{if(file.size>10000000)throw Error()
 let obj=JSON.parse(await file.text())
-if(obj.app!=='cailanji'||obj.version!==1||!valid(obj.items)||obj.items.some(x=>x.date>day()||x.done>day()))throw Error()
-imported=obj.items;modal('导入到'+(account?'云端':'本机')+'库存','<p>备份含 '+imported.filter(x=>!x.done).length+' 批在库食材，'+imported.filter(x=>x.done).length+' 条用完记录。当前有 '+list.length+' 条记录。合并只添加新批次，同一批保留当前数量。替换会覆盖当前全部记录。</p>'+act('mergeFile','合并新批次','primary')+''+act('export','先导出当前数据')+'<div class="row">'+act('cancel','取消')+submit('确认替换')+'</div>',()=>commit(imported,'库存已恢复',true,true))}
+if(obj.app!=='cailanji'||![1,2].includes(obj.version)||!valid(obj.items)||obj.items.some(x=>x.date>day()||x.done>day())||(obj.version===2&&!validMenus(obj.menus)))throw Error()
+imported={items:obj.items,menus:obj.version===2?obj.menus:[]}
+const details=obj.version===2?'替换会覆盖当前库存和菜单。':'旧版备份只替换库存，保留现有菜单。'
+modal('导入到'+(account?'云端':'本机')+'库存','<p>备份含 '+obj.items.length+' 条食材记录和 '+imported.menus.length+' 份菜单。合并只添加新批次和新菜单。'+details+'</p>'+act('mergeFile','合并新批次','primary')+act('export','先导出当前数据')+'<div class="row">'+act('cancel','取消')+submit('确认替换')+'</div>',()=>commit(imported.items,'备份已恢复',true,true,obj.version===2?imported.menus:menus))}
+
 catch{fail('无法读取这份备份，请选择菜篮记导出的有效 JSON 文件。')}}
-function reset(m=mode){mode=m;place=filter=0;input.value='';render()}
+function reset(m=mode){mode=m;enterShelf(false);place=filter=0;input.value='';render()}
 $('#stock').onclick=()=>reset(false)
 $('#history').onclick=()=>reset(true)
 $('#data').onclick=manage;$('#add').onclick=()=>editor();$('#backup').onclick=backup
@@ -164,23 +162,28 @@ function status(label,problem=false){
   toggle.classList.toggle('problem',problem)
   $('#where').textContent=account?(problem?'同步异常，检查网络后重试':'当前使用云端库存'):'仅保存在此浏览器'
 }
-function localRows(){
-  const a=JSON.parse(localStorage.getItem(key)||'[]')
-  if(!valid(a))throw Error()
-  return a
+function unpack(str){
+  const value=JSON.parse(str??'[]')
+  const doc=Array.isArray(value)?{items:value,menus:[]}:value
+  if(!valid(doc.items)||!validMenus(doc.menus))throw Error('format')
+  return doc
+}
+function localRows(){return unpack(localStorage.getItem(key))}
+function delta(rows){
+  const ids=new Set(list.map(x=>x.id))
+  return {items:rows.items.filter(x=>!ids.has(x.id)),menus:additions(menus,rows.menus)}
 }
 function merge(rows){
-  const ids=new Set(list.map(x=>x.id))
-  const fresh=rows.filter(x=>!ids.has(x.id))
-  if(!fresh.length)return fail('没有新的批次，当前库存已保留。')
-  commit([...fresh,...list],'已合并 '+fresh.length+' 条记录',true,true)
+  const fresh=delta(rows)
+  if(!fresh.items.length&&!fresh.menus.length)return fail('没有新批次或新菜单，现有数据已保留。')
+  const msg='已合并 '+fresh.items.length+' 条记录'+(fresh.menus.length?'和 '+fresh.menus.length+' 份菜单':'')
+  commit([...fresh.items,...list],msg,true,true,[...fresh.menus,...menus])
 }
 function mergeLocal(){
   try{
-    const rows=localRows()
-    const count=rows.filter(x=>!list.some(t=>t.id===x.id)).length
-    if(!count)return fail('这个网址在本机没有新批次。旧版数据请从备份文件导入。')
-    modal('合并本机库存','<p>将本浏览器的 '+count+' 条新记录上传到 <strong class="email">'+esc(account.email)+'</strong>，包括用完记录。同一批保留云端数量，本机原数据也会保留。</p><div class="row">'+act('cancel','暂不合并')+submit('确认合并')+'</div>',()=>merge(rows))
+    const rows=localRows(),fresh=delta(rows)
+    if(!fresh.items.length&&!fresh.menus.length)return fail('本机没有新的食材或菜单。旧版数据请从备份文件导入。')
+    modal('合并本机库存','<p>将 '+fresh.items.length+' 条食材记录和 '+fresh.menus.length+' 份新菜单上传到 <strong class="email">'+esc(account.email)+'</strong>，同一批次或菜单保留云端版本。本机原数据也会保留。</p><div class="row">'+act('cancel','暂不合并')+submit('确认合并')+'</div>',()=>merge(rows))
   }catch{fail('本机库存读取失败，请使用备份文件。')}
 }
 const table=projectUrl+'/rest/v1/cailanji_inventory'
@@ -195,7 +198,7 @@ async function request(user,query,method='GET',payload){
   return await response.json()
 }
 // Older views can never overwrite a newer revision. A first insert races on owner_id.
-async function saveCloud(items){
+async function saveCloud(items,menus){
   if(!ready)return fail('还未读取云端库存，请点击同步状态重试。')
   const user=account, next=crypto.randomUUID(),version=revision
   ++epoch;loading=false;saving=true
@@ -204,8 +207,8 @@ async function saveCloud(items){
   let conflict=false
   try{
     const rows=version
-      ? await request(user,'select=revision&owner_id=eq.'+user.id+'&revision=eq.'+version,'PATCH',{items,revision:next})
-      : await request(user,'select=revision','POST',{owner_id:user.id,items,revision:next})
+      ? await request(user,'select=revision&owner_id=eq.'+user.id+'&revision=eq.'+version,'PATCH',{items,menus,revision:next})
+      : await request(user,'select=revision','POST',{owner_id:user.id,items,menus,revision:next})
     if(account!==user)return false
     if(rows[0]?.revision!==next){conflict=true;return false}
     revision=next;warning('');status('已同步');return true
@@ -228,20 +231,20 @@ async function pull(force=false,offer=false){
   if(force)status('同步中')
   try{
     const where='&owner_id=eq.'+user.id
-    let rows=await request(user,'select='+(ready&&!force?'revision':'revision,items')+where)
+    let rows=await request(user,'select='+(ready&&!force?'revision':'revision,items,menus')+where)
     if(seq!==epoch||account!==user)return
-    if(ready&&!force&&rows[0]?.revision!==revision)rows=await request(user,'select=revision,items'+where)
+    if(ready&&!force&&rows[0]?.revision!==revision)rows=await request(user,'select=revision,items,menus'+where)
     if(seq!==epoch||account!==user)return
     if(panel.open&&ready&&!force)return
     const row=rows[0],changed=!ready||(row?.revision??null)!==revision
     if(changed){
-      if(row&&(!valid(row.items)||!row.revision))throw Error('format')
-      list=row?.items||[];revision=row?.revision??null;ready=true;unavailable=false;render()
+      if(row&&(!valid(row.items)||!validMenus(row.menus)||!row.revision))throw Error('format')
+      list=row?.items||[];menus=row?.menus||[];revision=row?.revision??null;ready=true;unavailable=false;render()
     }
     warning('');status('已同步')
     if(!force&&changed)toast('已更新其他设备上的修改')
     if(offer&&!panel.open){
-      try{if(localRows().some(x=>!list.some(t=>t.id===x.id)))mergeLocal()}catch{}
+      try{const fresh=delta(localRows());if(fresh.items.length||fresh.menus.length)mergeLocal()}catch{}
     }
   }catch{
     if(seq===epoch&&account===user){
@@ -251,7 +254,7 @@ async function pull(force=false,offer=false){
   }finally{if(seq===epoch)loading=false}
 }
 function clearView(){
-  ++epoch;loading=false;revision=null;ready=false;list=[];raw=null;current=null;imported=null;unavailable=false
+  ++epoch;loading=false;revision=null;ready=false;list=[];menus=[];raw=null;current=null;imported=null;unavailable=false
   panel.close();panel.innerHTML='';clearTimeout(timer);$('#toast').textContent='';warning('');reset(false)
 }
 async function switchUser(user,offer=false){
@@ -337,5 +340,121 @@ window.addEventListener('focus',()=>pull())
 document.addEventListener('visibilitychange',()=>pull())
 window.addEventListener('online',()=>pull())
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+
+// Menus use the same private, versioned store as the inventory.
+import {prompt as mealPrompt,formatMenu,parseMenu,validMenus,additions,sample} from './menu.js'
+let menuMode=false, menus=[], selected='', step=-1, menuFilter=''
+const shelf=$('#shelf')
+function enterShelf(show,id=''){
+  menuMode=show;selected=id;step=-1;menuFilter=''
+  $('#pantry').hidden=show;shelf.hidden=!show
+  $('#menus').classList.toggle('on',show)
+  $('#add').hidden=show;$('#importMenu').hidden=!show
+  $('#stock').classList.toggle('on',!show&&!mode)
+  $('#history').classList.toggle('on',!show&&mode)
+}
+function showShelf(id=''){
+  enterShelf(true,id);render();window.scrollTo(0,0)
+}
+function drawShelf(){
+  const x=menus.find(m=>m.id===selected)
+  if(x){
+    shelf.innerHTML='<div class="shelfTop">'+act('returnShelf','全部菜单')+'<div class="row">'+act('copyRecipe','复制菜单')+act('editRecipe','编辑')+act('dropRecipe','删除','danger')+'</div></div>'+
+      '<article class="paper">'+recipeBody(x,step)+'</article>'
+    return
+  }
+  selected='';step=-1
+  shelf.innerHTML='<div class="shelfTop"><h1>我的菜单 <small>'+menus.length+' 份</small></h1>'+
+    '<label class="search">'+icon('search')+'<input id="findMenu" type="search" aria-label="搜菜名或食材" placeholder="搜菜名或食材" value="'+esc(menuFilter)+'"></label></div>'+
+    '<div class="invite"><div><strong>用家里的食材，换一份新菜单</strong><p>复制库存发给做饭教练，再把喜欢的菜单粘贴回来。</p></div>'+
+    act('copy','复制食材清单','ghost')+'</div><section id="recipes" aria-label="收藏的菜单"></section>'
+  $('#findMenu').oninput=e=>{menuFilter=e.target.value;drawTiles()}
+  drawTiles()
+}
+function drawTiles(){
+  const results=menus.filter(x=>[x.title,...x.food,...x.flavor].join(' ').toLowerCase().includes(menuFilter.trim().toLowerCase()))
+  $('#recipes').innerHTML=results.map(x=>{
+    const idx=foods.findIndex(f=>(x.title+' '+x.food.join(' ')).includes(f[0]))
+    return '<button class="recipeTile" data-recipe="'+x.id+'"><span class="row">'+bubble(idx)+
+      '<span><b>'+esc(x.title)+'</b><small>'+esc(x.servings)+' · '+esc(x.time)+'</small></span></span>'+
+      '<span class="ingredients">'+esc(x.food.join('、'))+'</span><span class="recipeBottom"><span>'+x.steps.length+' 步</span><span>'+x.saved+' 收藏</span></span></button>'
+  }).join('')||(menus.length?'<div class="empty">没有找到相关菜单，换个词试试。</div>':
+    '<div class="empty">'+icon('book')+'<h2>在这里收藏第一份菜单</h2><p>粘贴后先预览，确认保存才会加入。不会扣减库存。</p><div class="shelfButtons">'+act('example','查看示例')+act('pasteRecipe','粘贴菜单','primary')+'</div></div>')
+}
+function recipeBody(x,at=-2){
+  const ul=values=>'<ul>'+values.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
+  const title='<h2>'+esc(x.title)+'</h2><div class="facts">'+[x.servings,x.time,x.tools].map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>'
+  const mise='<div class="mise"><div><h3>食材</h3>'+ul(x.food)+'</div>'+(x.flavor.length?'<div><h3>调料</h3>'+ul(x.flavor)+'</div>':'')+'</div>'
+  const tip=x.tip?'<aside><strong>好吃的诀窍</strong><p>'+esc(x.tip)+'</p></aside>':''
+  const full='<div class="stepTitle"><h3>做法</h3>'+(at===-1?act('cook','一步步做','primary'):'')+'</div><ol>'+x.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'
+  if(at<0)return title+mise+full+tip
+  return title+'<div class="guided"><strong>第 '+(at+1)+' 步 / 共 '+x.steps.length+' 步</strong><p>'+esc(x.steps[at])+'</p><div class="row">'+
+    (at?act('prevStep','上一步'):'')+act('fullRecipe','全部步骤')+
+    act('nextStep',at===x.steps.length-1?'完成':'下一步','primary grow')+'</div></div>'+mise+tip
+}
+function importRecipe(value='',editing=null){
+  modal(editing?'编辑菜单':'导入菜单','<p>粘贴完整菜单或含菜单标记的回复。可直接在这里修改。</p>'+
+    '<textarea id="recipeText" aria-label="菜单文本" name="body" placeholder="【菜篮记菜单】&#10;菜名：…&#10;份量：…&#10;用时：…&#10;食材：…" required>'+esc(value)+'</textarea>'+
+    '<div class="row">'+(editing?act('cancel','取消'):act('example','查看示例'))+submit('预览菜单')+'</div>',v=>{
+      try{previewRecipe(parseMenu(v.body),v.body,editing)}
+      catch(err){fail(err.message)}
+    })
+  panel.scrollTop=0
+  if(!value)$('#recipeText').focus()
+}
+function previewRecipe(recipe,source,editing=null,isSample=false){
+  const duplicate=menus.find(m=>m.id!==editing?.id&&formatMenu(m)===formatMenu(recipe))
+  const controls=duplicate?'<p>这份菜单已经收藏过了。</p>'+act('openExisting','查看已收藏的菜单','primary'):
+    '<p>将保存到'+(account?'当前账号，可跨设备查看。':'当前浏览器，登录后可合并到云端。')+'不会扣减库存。</p>'
+  modal(isSample?'示例菜单':'菜单预览','<article class="preview">'+recipeBody(recipe)+'</article>'+controls+
+    '<div class="row">'+act('backEdit','返回编辑')+(duplicate?'':submit(editing?'保存修改':'保存菜单'))+'</div>',async()=>{
+      if(duplicate)return
+      const entry={...recipe,id:editing?.id||crypto.randomUUID(),saved:editing?.saved||day()}
+      const updated=editing?menus.map(t=>t.id===entry.id?entry:t):[entry,...menus]
+      if(await commit(list,editing?'菜单已更新':'已加入我的菜单',true,false,updated))showShelf(entry.id)
+    })
+  panel.scrollTop=0
+  panel.querySelector('[data-action=backEdit]').onclick=()=>importRecipe(source,editing)
+  if(duplicate)panel.querySelector('[data-action=openExisting]').onclick=()=>{panel.close();showShelf(duplicate.id)}
+}
+function copyBox(title,intro,label,content,msg){
+  modal(title,'<p>'+intro+'</p><textarea readonly aria-label="'+label+'">'+esc(content)+'</textarea>'+submit('复制到剪贴板'),async()=>{
+    const box=panel.querySelector('textarea');box.select()
+    try{await navigator.clipboard.writeText(box.value)}
+    catch{try{if(!document.execCommand('copy'))throw Error()}catch{return fail('请手动复制选中的内容。')}}
+    panel.close();toast(msg)
+  })
+}
+function copyList(){
+  const lines=list.filter(x=>!x.done).sort((x,y)=>age(y)-age(x))
+    .map(x=>x.name.replace(/[\r\n]/g,' ')+' '+x.qty+x.unit+'，'+places[x.place]+'，'+label(x)+(x.end?'，'+badge(x):''))
+  if(!lines.length)return fail('还没有食材，先添加一笔库存吧。')
+  copyBox('复制食材清单','已附上你的厨具、用餐偏好和菜单格式。发给做饭教练后，复制回复中的菜单，在「我的菜单」里导入。','食材清单',
+    mealPrompt+'\n\n我的实际库存（'+day()+'）\n'+lines.join('\n'),'已复制库存和菜单要求')
+}
+$('#menus').onclick=()=>showShelf()
+$('#importMenu').onclick=()=>importRecipe()
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.dataset.recipe)return showShelf(b.dataset.recipe)
+  const action=b.dataset.action
+  if(action==='pasteRecipe')return importRecipe()
+  if(action==='example')return previewRecipe(parseMenu(sample),sample,null,true)
+  if(action==='returnShelf')return showShelf()
+  const x=menus.find(m=>m.id===selected);if(!x)return
+  if(action==='copyRecipe')return copyBox('复制菜单','可粘贴给做饭教练继续调整，或在另一台设备导入。','菜单文本',formatMenu(x),'菜单已复制')
+  if(action==='editRecipe')return importRecipe(formatMenu(x),x)
+  if(action==='dropRecipe')return modal('删除菜单','<p>从收藏中删除「'+esc(x.title)+'」？食材库存会保留。</p><div class="row">'+act('cancel','取消')+submit('确认删除')+'</div>',async()=>{
+    if(await commit(list,'已删除菜单',true,false,menus.filter(t=>t.id!==x.id)))showShelf()
+  })
+  if(action==='cook')step=0
+  else if(action==='prevStep')step=Math.max(0,step-1)
+  else if(action==='fullRecipe')step=-1
+  else if(action==='nextStep'){
+    step++
+    if(step>=x.steps.length){step=-1;toast('做好了！可在食材库存里记录实际用量。')}
+  }else return
+  drawShelf();window.scrollTo(0,0)
+})
 setInterval(()=>pull(),15000)
 start()

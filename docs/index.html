@@ -1,11 +1,11 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f9f6"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://iehvryjmxhlmhsouhfiw.supabase.co; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'"><title>菜篮记 · 我的食材库</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ctext y='38' font-size='39'%3E🥬%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css"></head><body>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./menu.css"></head><body>
 <header><div class="wrap top"><div class="brand"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path fill="#218353" d="M21 19Q6 19 6 4Q23 3 21 19M24 18Q23 2 42 2Q41 19 24 18"/><path fill="#16704c" d="M3 22Q3 20 6 20H42Q46 20 45 24L41 38Q40 44 34 44H13Q7 44 6 38Z"/><path d="M17 30q7 12 14 0" stroke="white" fill="none" stroke-width="3.7" stroke-linecap="round"/></svg>菜篮记</div>
-<nav><button id="stock" class="on" data-i="box">食材库存</button><button id="history" data-i="history">用完记录</button></nav>
-<div class="actions"><button id="account" class="cloud" aria-label="云端账号"><span id="sync">登录同步</span></button><button id="data" data-i="database" class="plain">数据管理</button><button class="primary" id="add" data-i="plus">添加食材</button></div></div></header>
+<nav><button id="stock" class="on" data-i="box">食材库存</button><button id="menus" data-i="book">我的菜单</button><button id="history" data-i="history">用完记录</button></nav>
+<div class="actions"><button id="account" class="cloud" aria-label="云端账号"><span id="sync">登录同步</span></button><button id="data" data-i="database" class="plain">数据管理</button><button class="primary" id="importMenu" data-i="plus" hidden>导入菜单</button><button class="primary" id="add" data-i="plus">添加食材</button></div></div></header>
 <main class="wrap"><div id="notice" hidden role="alert"></div>
-<section class="hero"><div class="intro"><div id="date"></div><h1>我的食材库</h1><div id="stats"></div></div><svg class="scene" viewBox="0 0 490 230" aria-hidden="true">
+<section id="shelf" hidden></section><div id="pantry"><section class="hero"><div class="intro"><div id="date"></div><h1>我的食材库</h1><div id="stats"></div></div><svg class="scene" viewBox="0 0 490 230" aria-hidden="true">
 <defs><linearGradient id="bag" x2=".25" y2="1"><stop stop-color="#ffe7a8"/><stop offset="1" stop-color="#f7c071"/></linearGradient><linearGradient id="leaf" x2=".7" y2=".8"><stop stop-color="#a4d94f"/><stop offset="1" stop-color="#459f55"/></linearGradient>
 <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#905514" opacity=".18"/></pattern></defs>
 <circle cx="261" cy="172" r="165" fill="#d2ebce"/><circle cx="380" cy="66" r="37" fill="#ffdf79"/>
@@ -31,6 +31,6 @@
 <div class="tools"><div id="places"></div><div class="searchbar"><label class="search"><span data-i="search"></span><input id="query" type="search" aria-label="搜索食材" placeholder="搜索食材" maxlength="50"></label><label class="sort"><span data-i="sort"></span><select id="order" aria-label="排序方式"></select></label></div></div>
 <div id="sub"></div><section id="list" aria-label="食材列表"></section>
 <section id="quick"></section>
-<footer><span data-i="shield"><span id="where">仅保存在此浏览器</span></span><span>·</span><button id="backup">备份数据</button></footer></main>
+</div><footer><span data-i="shield"><span id="where">仅保存在此浏览器</span></span><span>·</span><button id="backup">备份数据</button></footer></main>
 <dialog id="panel" aria-labelledby="modalTitle"></dialog><div id="toast" role="status"></div><input hidden type="file" id="upload" accept=".json,application/json">
-<script type="module" src="./app.js"></script></body></html>
+<script type="module" src="./app.js?v=menus1"></script></body></html>
